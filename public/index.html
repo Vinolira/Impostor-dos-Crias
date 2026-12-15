@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111827"><title>Impostor Online</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header><div class="logo">?</div><div><h1>IMPOSTOR</h1><p>Uma palavra. Um impostor. Quem está blefando?</p></div></header>
+    <section id="home" class="panel">
+      <h2>Entrar na diversão</h2>
+      <label>Seu apelido<input id="name" maxlength="18" placeholder="Como devemos te chamar?"></label>
+      <div class="settings home-settings">
+        <label>Categoria<select id="categoryHome"><option>Animais</option><option>Comidas</option><option>Objetos</option><option>Lugares</option><option>Profissões</option><option selected>Aleatório</option></select></label>
+        <label>Impostores<select id="impostorsHome"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      </div>
+      <label>Tempo de discussão<select id="timerHome"><option value="0">Sem limite</option><option value="60">1 minuto</option><option value="90" selected>1 min 30 s</option><option value="120">2 minutos</option><option value="180">3 minutos</option><option value="300">5 minutos</option></select></label>
+      <label>Palavras personalizadas <textarea id="customWordsHome" rows="3" placeholder="Uma palavra por linha (opcional)"></textarea><small id="customCountHome" class="hint compact">0 palavras</small></label>
+      <div class="actions"><button id="create" class="primary">Criar sala</button></div>
+      <div class="joinline"><input id="code" maxlength="6" placeholder="Código da sala"><button id="join">Entrar</button></div>
+      <p class="hint">Não precisa instalar nada. Crie uma sala ou entre com o código de um amigo. Até 20 jogadores.</p>
+    </section>
+
+    <section id="lobby" class="panel hidden">
+      <div class="roomtop"><div><span class="eyebrow">CÓDIGO DA SALA</span><h2 id="roomCode">------</h2></div><div class="invite-actions"><button id="copy" class="ghost">Copiar convite</button><button id="qr" class="ghost">QR Code</button></div></div>
+      <div id="hostSettings" class="settings">
+        <label>Categoria<select id="category"><option>Animais</option><option>Comidas</option><option>Objetos</option><option>Lugares</option><option>Profissões</option><option selected>Aleatório</option></select></label>
+        <label>Impostores<select id="impostors"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+        <label>Tempo<select id="timerSetting"><option value="0">Sem limite</option><option value="60">1 minuto</option><option value="90">1 min 30 s</option><option value="120">2 minutos</option><option value="180">3 minutos</option><option value="300">5 minutos</option></select></label>
+        <label class="wide">Palavras personalizadas<textarea id="customWords" rows="3" placeholder="Uma palavra por linha ou separadas por vírgula"></textarea><small id="customCount" class="hint compact">0 palavras</small></label>
+      </div>
+      <h3>Jogadores <span id="count" class="count">0</span></h3><ul id="players" class="players"></ul>
+      <p class="hint">Mínimo de 3 jogadores. O anfitrião pode iniciar a partida. Jogadores desconectados têm 2 minutos para voltar.</p>
+      <button id="start" class="primary full">Iniciar partida</button><button id="leave" class="ghost full">Sair da sala</button>
+      <div class="score-panel"><h3>Placar geral</h3><ol id="scoreboard" class="scoreboard"></ol></div>
+    </section>
+
+    <section id="secret" class="panel hidden">
+      <span class="eyebrow">SUA IDENTIDADE SECRETA</span><div id="roleIcon" class="roleicon">?</div><h2 id="roleTitle">Seu papel</h2><p id="roleText"></p>
+      <div id="wordBox" class="wordbox hidden"><span>SUA PALAVRA</span><strong id="word"></strong></div>
+      <p class="hint">Não mostre esta tela aos outros jogadores.</p><button id="showRoom" class="primary full">Ir para a partida</button>
+    </section>
+
+    <section id="game" class="panel hidden">
+      <div class="roomtop"><div><span class="eyebrow">RODADA</span><h2 id="round">1</h2></div><span class="pill" id="categoryLabel"></span></div>
+      <div class="timer-card"><span class="eyebrow">TEMPO DE DISCUSSÃO</span><strong id="timer">01:30</strong><small id="voteCount">0 votos</small></div>
+      <h2>Quem é o impostor?</h2><p class="hint">Conversem e tentem descobrir quem não conhece a palavra. Depois, cada jogador vota em uma pessoa.</p>
+      <ul id="voters" class="players"></ul><p id="voteStatus" class="hint"></p>
+    </section>
+
+    <section id="result" class="panel hidden">
+      <span class="eyebrow">FIM DA VOTAÇÃO</span><div class="roleicon">⚖</div><h2 id="resultTitle">Resultado</h2><p id="resultText"></p>
+      <div class="wordbox"><span>A PALAVRA ERA</span><strong id="resultWord"></strong></div><p id="impostorNames" class="hint"></p>
+      <h3>Placar atualizado</h3><ol id="roundScores" class="scoreboard"></ol><button id="next" class="primary full">Nova rodada</button>
+    </section>
+
+    <div id="qrModal" class="modal hidden"><div class="modal-card"><button id="closeQr" class="modal-close">×</button><h2>Convide para a sala</h2><div id="qrCanvas"></div><p id="qrUrl" class="hint"></p><p class="hint">Aponte a câmera do celular para entrar.</p></div></div>
+    <div id="toast" class="toast hidden"></div><footer>IMPOSTOR ONLINE · Jogue com amigos</footer>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="/socket.io/socket.io.js"></script><script src="app.js"></script>
+</body></html>
